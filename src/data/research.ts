@@ -13,6 +13,8 @@ export type Patent = {
   /** In the order they appear on the published application. */
   inventors: string[];
   domain: string;
+  /** Artwork in /public/patents. An illustration, not a drawing from the filing. */
+  image: { src: string; alt: string };
   summary: string;
   /** Measured results stated in the filing. Empty where none are claimed. */
   figures: { value: string; label: string }[];
@@ -35,6 +37,10 @@ export const patents: Patent[] = [
     applicant: "Vellore Institute of Technology",
     inventors: ["Dr M Rajasekhara Babu", "Dhanush Konduru", "Dr Nirmala M"],
     domain: "Machine unlearning · Language models",
+    image: {
+      src: "/patents/unlearning.jpg",
+      alt: "A cabinet packed with index cards, with one compartment empty and outlined in green",
+    },
     summary:
       "An engine that keeps a language model in sync with a versioned dataset: it learns the records that were added and unlearns the ones that were removed, without retraining from scratch. The model is released only after a behavioral audit, a trust score and a relearning-resistance test against a retrained oracle all pass, with a forgetting verdict reported for every removed record set.",
     figures: [
@@ -57,6 +63,10 @@ export const patents: Patent[] = [
     applicant: "Vellore Institute of Technology",
     inventors: ["Dr M Rajasekhara Babu", "Dhanush Konduru"],
     domain: "Machine unlearning · Turbofan prognostics",
+    image: {
+      src: "/patents/aeroforge.jpg",
+      alt: "A formation of paper aeroplanes seen from above, one of them giving off green dust",
+    },
     summary:
       "A system that removes one contributor’s telemetry from turbofan remaining-useful-life models while the fleet stays monitored. Scope is resolved by provenance lookup instead of similarity search, and a retrained-oracle recovery attack withholds any model that only hides the data. Validated on a 460-engine NASA C-MAPSS fleet.",
     figures: [
@@ -75,6 +85,10 @@ export const patents: Patent[] = [
     applicant: "Vellore Institute of Technology",
     inventors: ["Dr M Rajasekhara Babu", "Dhanush Konduru"],
     domain: "Machine unlearning · Clinical ECG",
+    image: {
+      src: "/patents/diagnostic.jpg",
+      alt: "A heartbeat trace drawn in light, with one short section dissolved into green dust",
+    },
     summary:
       "A system that removes a withdrawn party’s ECG recordings from a diagnostic network by indexed provenance lookup. A separability probe refuses requests that cannot be honoured, and the updated model is withheld unless an oracle-calibrated relearning attack passes, while inference stays online.",
     figures: [
@@ -92,6 +106,10 @@ export const patents: Patent[] = [
     applicant: "Vellore Institute of Technology",
     inventors: ["Sushanth Sj", "Dhanush Konduru", "Anusha Buchupalli"],
     domain: "Geospatial ML · Urban planning",
+    image: {
+      src: "/patents/geospatial.jpg",
+      alt: "A model city at night, with a single empty plot lit green",
+    },
     summary:
       "A facility-siting system that lets a predicted urban-growth layer into site scoring only when a withheld-year replay beats a no-change benchmark. Candidate zones are then ranked by counterfactual impact and by how stable the ranking is.",
     figures: [],
@@ -107,6 +125,10 @@ export const patents: Patent[] = [
     applicant: "Vellore Institute of Technology",
     inventors: ["Dr M Rajasekhara Babu", "Dhanush Konduru"],
     domain: "Multimodal ML · Cardiology",
+    image: {
+      src: "/patents/coronary.jpg",
+      alt: "A dark glass heart with its arteries lit, one segment in green",
+    },
     summary:
       "A system that applies trained multimodal fusion only when the cardiac evidence is verified to come from the same subject, and otherwise falls back to reliability-weighted aggregation flagged as unvalidated. Coronary findings are authorised at subject, vessel or segment level only when capability and consistency conditions are met, then shown on a 3D digital twin.",
     figures: [],

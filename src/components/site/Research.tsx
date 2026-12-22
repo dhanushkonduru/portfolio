@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Plus } from "lucide-react";
 import { papers, patents, type Patent } from "@/data/research";
 import { cn } from "@/lib/utils";
+import { Film } from "./Film";
 import { Em, Reveal, RiseLines, SectionLabel } from "./ui";
 
 const unlearning = patents.filter((p) =>
@@ -41,8 +43,12 @@ export function Research() {
         </Reveal>
       </div>
 
+      <Reveal className="mt-14 md:mt-20">
+        <Film />
+      </Reveal>
+
       <Reveal>
-        <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-rule-2 bg-rule-2 shadow-[0_34px_70px_-34px_rgb(0_0_0/0.95)] md:mt-20 md:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-rule-2 bg-rule-2 shadow-[0_34px_70px_-34px_rgb(0_0_0/0.95)] md:mt-14 md:grid-cols-4">
           {[
             { value: String(patents.length), label: "Applications filed" },
             { value: String(patents.length), label: "Published" },
@@ -194,6 +200,16 @@ function Row({
       >
         <div className="overflow-hidden">
           <div className="grid grid-cols-12 gap-x-6 gap-y-8 pb-10 md:pb-12">
+            <div className="col-span-12 md:col-span-11 md:col-start-2">
+              <Image
+                src={patent.image.src}
+                alt={patent.image.alt}
+                width={1344}
+                height={768}
+                sizes="(min-width: 92rem) 78rem, 92vw"
+                className="aspect-video w-full rounded-3xl border border-rule-2 object-cover md:aspect-[2/1]"
+              />
+            </div>
             <div className="col-span-12 md:col-span-7 md:col-start-2">
               <p className="t-read text-ink-2">{patent.summary}</p>
 
