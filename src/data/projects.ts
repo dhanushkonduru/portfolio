@@ -59,9 +59,9 @@ export const projects: Project[] = [
       "Benchmark built deterministically from WHO Global Health Observatory immunisation and tuberculosis indicators. That is real published data, reproducible from the source release and a stated seed rather than shipped as a static file.",
     ],
     metrics: [
-      { value: "0.501", label: "Best trustworthiness score (NPO)" },
-      { value: "95.2%", label: "Knowledge recovered by relearning attack" },
-      { value: "28.1%", label: "Same attack on a retrained oracle" },
+      { value: "0.569", label: "Best trustworthiness score (NPO, ten-seed mean)" },
+      { value: "67–85%", label: "Deleted values recovered by relearning attack" },
+      { value: "2%", label: "Same attack on a retrained oracle" },
       { value: "3", label: "Unlearning objectives compared" },
     ],
     stack: [
@@ -196,7 +196,7 @@ export const projects: Project[] = [
       "The ECG port uses four genuinely different source databases from the PhysioNet/CinC Challenge 2021, covering different hospitals, equipment and patient populations. They are balanced at 1,500 records each so 'this site was forgotten’ can’t be confused with 'this site was small’.",
     ],
     metrics: [
-      { value: "~1/10", label: "Of retraining time to strip an operator" },
+      { value: "~12×", label: "Faster update than retraining; the full verified check takes longer" },
       { value: "0", label: "Service pauses for fleet monitoring" },
       { value: "6,000", label: "12-lead ECGs in the second-domain port" },
       { value: "4", label: "Independent source sites" },

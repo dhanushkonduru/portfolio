@@ -45,7 +45,7 @@ export const profile = {
     { value: "5", label: "Published patent applications" },
     { value: "3", label: "Engineering internships" },
     { value: "0.71 → 0.89", label: "RAGAS faithfulness, 50-question set" },
-    { value: "10.9×", label: "Faster unlearning than retraining" },
+    { value: "~12×", label: "Faster unlearning update than retraining" },
   ],
 
   education: {

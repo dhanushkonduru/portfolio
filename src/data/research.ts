@@ -177,7 +177,7 @@ export const papers: Paper[] = [
     summary:
       "A five-probe behavioural audit and a value-based leak detector combined into a single trustworthiness score, which is then attacked with membership inference and a relearning attempt and graded against a retrained reference model.",
     contribution:
-      "Designed the framework, built the pipeline, ran every experiment across three seeds and wrote the manuscript.",
+      "Designed the framework, built the pipeline, ran every experiment across ten seeds and wrote the manuscript.",
   },
   {
     id: "paper-urban",

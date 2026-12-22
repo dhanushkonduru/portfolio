@@ -115,13 +115,13 @@ function Bar({
 
 /* ---------------------------------------------------------------- unlearning */
 
-/** Real numbers from the study, three seeds, mean. The oracle bar is the point. */
+/** Real numbers from the study, ten seeds, mean. The oracle bar is the point. */
 function UnlearningChart() {
   const rows = [
-    { label: "NPO", value: 95.2, tone: AMBER },
-    { label: "Gradient Ascent", value: 87.9, tone: AMBER },
-    { label: "Gradient Difference", value: 79.5, tone: AMBER },
-    { label: "Retrained oracle", value: 28.1, tone: SIGNAL },
+    { label: "Gradient Difference", value: 85, tone: AMBER },
+    { label: "Gradient Ascent", value: 79, tone: AMBER },
+    { label: "NPO", value: 67, tone: AMBER },
+    { label: "Retrained oracle", value: 2, tone: SIGNAL },
   ];
 
   const X = 168;
@@ -130,7 +130,7 @@ function UnlearningChart() {
   return (
     <Frame
       viewBox="0 0 480 260"
-      caption="Knowledge recovered by a relearning attack · 3 seeds, mean"
+      caption="Deleted values recovered by a relearning attack · 10 seeds, mean"
     >
       <text x="24" y="30" fill={NOTE} fontSize="11.5" fontWeight="400">
         Recovered after &quot;forgetting&quot;
@@ -487,7 +487,7 @@ function VerificationGate() {
       </text>
 
       <text x="20" y="212" fill={NOTE} fontSize="11.5" fontWeight="400">
-        Fleet monitoring never pauses · ~1/10 of retraining time
+        Fleet monitoring never pauses · update ~12× faster than retraining
       </text>
       <line
         x1="20"
