@@ -4,14 +4,14 @@ import { experience } from "@/data/experience";
 import { achievements, certifications } from "@/data/achievements";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
-import { coreSkills } from "@/data/skills";
+import { coreSkills, models } from "@/data/skills";
 import { cn } from "@/lib/utils";
 import { Em, Reveal, RiseLines, SectionLabel } from "./ui";
 
 export function Experience() {
   return (
     <section id="experience" className="shell scroll-mt-24 py-28 md:py-40">
-      <SectionLabel index="04">Experience</SectionLabel>
+      <SectionLabel index="05">Experience</SectionLabel>
       <h2 className="t-display mt-8 max-w-[14ch]">
         <RiseLines
           onView
@@ -80,7 +80,7 @@ export function Experience() {
 export function Skills() {
   return (
     <section id="skills" className="shell scroll-mt-24 py-28 md:py-40">
-      <SectionLabel index="05">Toolkit</SectionLabel>
+      <SectionLabel index="06">Toolkit</SectionLabel>
       <h2 className="t-display mt-8 max-w-[15ch]">
         <RiseLines
           onView
@@ -93,7 +93,7 @@ export function Skills() {
         />
       </h2>
 
-      {/* A short index, not an inventory: four lines of work and the five
+      {/* A short index, not an inventory: five lines of work and the five
           tools that carry each one. The rest is on the résumé. */}
       <ul className="mt-14 border-t border-rule-2 md:mt-20">
         {coreSkills.map((g, i) => (
@@ -127,13 +127,35 @@ export function Skills() {
         ))}
       </ul>
 
+      {/* ── models ── */}
+      <Reveal className="mt-20 border-b border-rule-2 pb-5 md:mt-28">
+        <h3 className="t-title">Models I’ve worked with</h3>
+      </Reveal>
+      <dl className="grid sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4">
+        {models.map((m, i) => (
+          <Reveal key={m.id} delay={i * 0.06} className="py-8 max-sm:border-b max-sm:border-rule-2">
+            <dt>
+              <span className="text-[1.0625rem] tracking-tight text-accent">{m.did}</span>
+              <span className="t-note mt-1 block">{m.note}</span>
+            </dt>
+            <dd className="mt-5">
+              <ul className="space-y-1.5 text-[1.25rem] font-medium leading-snug tracking-[-0.025em] text-ink">
+                {m.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </Reveal>
+        ))}
+      </dl>
+
       <Reveal className="mt-6 flex justify-end">
         <a
           href={profile.resume.href}
           download
           className="link-rule t-note inline-flex items-center gap-1.5 text-ink-2"
         >
-          Full list on the résumé
+          More on the résumé
           <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </Reveal>

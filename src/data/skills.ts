@@ -8,7 +8,7 @@ export type SkillGroup = {
 
 /**
  * The short list the page shows: the tools behind the work above, the ones
- * worth being asked about. Every name is taken from `skillGroups` as written.
+ * worth being asked about. Every name is in `skillGroups`.
  */
 export const coreSkills: { id: string; name: string; items: string[] }[] = [
   {
@@ -29,9 +29,14 @@ export const coreSkills: { id: string; name: string; items: string[] }[] = [
       "PyTorch",
       "Hugging Face Transformers",
       "LoRA Fine-Tuning",
-      "scikit-learn",
       "Machine Unlearning",
+      "Federated Learning",
     ],
+  },
+  {
+    id: "twins",
+    name: "Digital twins & geospatial",
+    items: ["SWMM", "GeoPandas", "Rasterio", "React Three Fiber", "WebXR"],
   },
   {
     id: "backend",
@@ -57,8 +62,39 @@ export const coreSkills: { id: string; name: string; items: string[] }[] = [
   },
 ];
 
-/** The complete list, verbatim from the résumé's technical skills section.
-    No additions. The page shows `coreSkills`; this is the record. */
+/**
+ * Models, by what was actually done with them. Each one is in a repository
+ * or on the résumé.
+ */
+export const models: { id: string; did: string; items: string[]; note: string }[] = [
+  {
+    id: "trained",
+    did: "Trained",
+    items: ["51M-parameter GPT"],
+    note: "From scratch, for the unlearning study",
+  },
+  {
+    id: "tuned",
+    did: "Fine-tuned",
+    items: ["Mistral-7B", "Phi-3", "DeepSeek"],
+    note: "LoRA and QLoRA",
+  },
+  {
+    id: "benchmarked",
+    did: "Benchmarked",
+    items: ["GPT", "DeepSeek", "Phi-2", "Phi-3", "Gemma"],
+    note: "Latency, throughput and consistency at Centific",
+  },
+  {
+    id: "built",
+    did: "Built with",
+    items: ["Llama 3.3 70B", "Qwen3.8 27B", "DINOv3-S", "XGBoost", "LightGBM", "CatBoost"],
+    note: "Agents, grading, aerial imagery and tabular risk",
+  },
+];
+
+/** The complete list: the résumé's technical skills section, then the last
+    group, which is newer than the résumé and comes from the repositories. */
 export const skillGroups: SkillGroup[] = [
   {
     id: "llm",
@@ -150,6 +186,20 @@ export const skillGroups: SkillGroup[] = [
       "GCP Cloud Run",
     ],
   },
+  {
+    id: "new",
+    name: "Newer than the résumé",
+    items: [
+      "Federated Learning",
+      "QLoRA",
+      "SWMM",
+      "GeoPandas",
+      "Rasterio",
+      "React Three Fiber",
+      "WebXR",
+      "MQTT",
+    ],
+  },
 ];
 
 /** The short list that runs across the page as a marquee. */
@@ -161,6 +211,7 @@ export const headlineSkills = [
   "RAG",
   "RAGAS",
   "LoRA",
+  "Federated Learning",
   "Django",
   "FastAPI",
   "PostgreSQL",
@@ -168,4 +219,5 @@ export const headlineSkills = [
   "MLflow",
   "AWS",
   "GCP",
+  "React Three Fiber",
 ];
