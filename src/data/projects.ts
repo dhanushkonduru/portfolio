@@ -130,6 +130,49 @@ export const projects: Project[] = [
     ],
   },
 
+  {
+    id: "hydrolocate",
+    tier: 1,
+    title: "HYDROLOCATE: Urban Drainage Twin",
+    tagline:
+      "A digital twin of a city’s drains that finds a blocked pipe from water levels alone, and says nothing when the evidence isn’t there.",
+    category: "Digital twins · Geospatial",
+    year: "2026",
+    problem:
+      "A blocked storm drain is usually found when a street floods. The level meters a city already has could show it earlier, but a wrong rain gauge or a drifting sensor produces the same kind of disagreement, and a false alarm sends a crew underground for nothing.",
+    solution:
+      "A healthy SWMM simulation runs beside the real network and every five minutes the two are compared. An evidence gate decides whether a blockage explains the difference better than a bad gauge or a drifting meter. If it does, the system names a shortlist of pipes, plans the visit and checks the predicted water level before anyone goes in.",
+    contribution:
+      "Built the engine, the evidence gate, the crew planner and the live 3D console, on the open Bellinge case study from Odense, Denmark.",
+    technical: [
+      "Tested on a real event: eleven days of the city’s own instruments around a blockage the utility documented in July 2020. The detector is never told about it.",
+      "Channel noise is measured as the spread between twin and observation at each real structure. It is an order of magnitude larger than the instrument accuracy, and using it changes the answer.",
+      "Silence is a valid output. Most pipes leave no signature the existing meters can separate from model error, and a blind-spot map shows exactly which.",
+      "The console is React Three Fiber over a server-sent event stream, with a WebXR adapter tested in Meta’s emulator, not yet on a physical headset.",
+    ],
+    metrics: [
+      { value: "2 pipes", label: "Shortlist, containing the documented blockage" },
+      { value: "2 h", label: "From opening the incident to naming the pipes" },
+      { value: "39 of 40", label: "Most harmful blockages today’s meters would miss" },
+      { value: "170", label: "Candidate pipes blocked in simulation" },
+    ],
+    stack: [
+      "Python",
+      "SWMM",
+      "React Three Fiber",
+      "WebXR",
+      "Server-Sent Events",
+      "OSM",
+    ],
+    links: [
+      {
+        kind: "github",
+        href: "https://github.com/dhanushkonduru/drainTwin",
+        label: "Repository",
+      },
+    ],
+  },
+
   /* ─────────────────────────── FEATURED ─────────────────────────── */
   {
     id: "aeroforge",
@@ -165,8 +208,14 @@ export const projects: Project[] = [
       "PhysioNet",
       "Python",
     ],
-    links: [],
-    note: "Private repository ahead of filing. Walkthrough available on request.",
+    links: [
+      {
+        kind: "github",
+        href: "https://github.com/dhanushkonduru/aero-twin-forget",
+        label: "Fleet twin repository",
+      },
+    ],
+    note: "The ECG port is a private repository. Walkthrough available on request.",
     associated: "patent-aeroforge",
   },
   {
@@ -300,6 +349,33 @@ export const projects: Project[] = [
   },
 
   /* ────────────────────────── SUPPORTING ────────────────────────── */
+  {
+    id: "building-change",
+    tier: 3,
+    title: "Building Change Detection",
+    tagline:
+      "Give it an old and a new aerial image of the same place and it outlines the buildings that weren’t there before.",
+    category: "Computer vision · Geospatial",
+    year: "2026",
+    problem:
+      "Spotting new construction by comparing aerial images by eye is slow, and the result is hard to count or reuse.",
+    solution:
+      "A Django application that takes two GeoTIFF files, segments the buildings in both, shows the images side by side with the likely new ones outlined, and returns counts, areas and a downloadable JSON result. The same check is available over a REST API.",
+    contribution: "Built the application, the comparison step and the API.",
+    technical: [
+      "Segmentation uses HOTOSM’s open DINOv3-S building model rather than one trained from scratch.",
+      "Results come back as polygons with areas, so they can be checked and used elsewhere instead of only looked at.",
+    ],
+    metrics: [],
+    stack: ["Python", "Django", "DINOv3-S", "GeoTIFF", "REST API"],
+    links: [
+      {
+        kind: "github",
+        href: "https://github.com/dhanushkonduru/building-change-detection",
+        label: "Repository",
+      },
+    ],
+  },
   {
     id: "req2test",
     tier: 3,

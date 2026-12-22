@@ -727,11 +727,61 @@ function GeoStack() {
   );
 }
 
+/* -------------------------------------------------------------- hydrolocate */
+
+/** The July 2020 blockage as the meters saw it: water held back upstream,
+    missing downstream, each seven sigma away from the healthy twin. */
+function BlockedPipe() {
+  return (
+    <Frame
+      viewBox="0 0 480 290"
+      caption="The documented 2020 blockage, as the two nearest meters read it"
+    >
+      <text x="20" y="26" fill={INK_MUTE} fontSize="12">
+        Level against the healthy twin
+      </text>
+
+      <line x1="20" y1="104" x2="460" y2="104" stroke={LINE} strokeDasharray="3 5" />
+      <text x="240" y="96" fill={NOTE} fontSize="11" textAnchor="middle">
+        healthy twin
+      </text>
+
+      <rect x="96" y="54" width="48" height="50" rx="4" fill={WELL_AMBER} stroke={AMBER} />
+      <text x="120" y="46" fill={AMBER} fontSize="15" textAnchor="middle">
+        +7σ
+      </text>
+      <rect x="336" y="104" width="48" height="50" rx="4" fill={WELL_AMBER} stroke={AMBER} />
+      <text x="360" y="172" fill={AMBER} fontSize="15" textAnchor="middle">
+        −7σ
+      </text>
+
+      <line x1="120" y1="104" x2="120" y2="200" stroke={LINE} />
+      <line x1="360" y1="180" x2="360" y2="200" stroke={LINE} />
+
+      <rect x="20" y="200" width="440" height="36" rx="18" fill={WELL} stroke={LINE} />
+      <path d="M38 208 H232 V234 H38 A16 13 0 0 1 38 208" fill="rgb(255 255 255 / 0.2)" />
+      <path d="M252 229 H452 L446 234 H252 Z" fill="rgb(255 255 255 / 0.2)" />
+      <rect x="230" y="202" width="24" height="32" rx="5" fill={SIGNAL} />
+
+      <text x="120" y="262" fill={INK_MUTE} fontSize="12" textAnchor="middle">
+        Upstream meter
+      </text>
+      <text x="242" y="262" fill={SIGNAL} fontSize="12" textAnchor="middle">
+        Blockage
+      </text>
+      <text x="360" y="262" fill={INK_MUTE} fontSize="12" textAnchor="middle">
+        Downstream meter
+      </text>
+    </Frame>
+  );
+}
+
 /* ------------------------------------------------------------------ router */
 
 const VISUALS: Record<string, () => React.JSX.Element> = {
   "beyond-the-loss-curve": UnlearningChart,
   "financial-rag": RagPipeline,
+  hydrolocate: BlockedPipe,
   aeroforge: VerificationGate,
   "investment-research": AgentGraph,
   "portfolio-ml": WalkForward,

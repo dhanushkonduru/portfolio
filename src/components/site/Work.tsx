@@ -15,9 +15,10 @@ import { ProjectVisual, hasVisual } from "@/components/ProjectVisual";
 import { motionTokens } from "@/lib/motion-tokens";
 import { Em, Reveal, RiseLines, SectionLabel } from "./ui";
 
-/** The four that get a card. Research first, then the three on the résumé. */
+/** The five that get a card. Research first, then the newest build. */
 const FEATURED = [
   "beyond-the-loss-curve",
+  "hydrolocate",
   "financial-rag",
   "investment-research",
   "portfolio-ml",
@@ -58,7 +59,7 @@ export function Work() {
       </div>
 
       {/* Each card pins under the header and the next one slides over it, so
-          the four read as a deck being dealt. */}
+          the five read as a deck being dealt. */}
       <div ref={stack} className="shell mt-14 md:mt-20">
         {featured.map((p, i) => (
           <Card
