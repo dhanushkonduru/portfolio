@@ -11,6 +11,7 @@ import { Em, Reveal, RiseLines, SectionLabel } from "./ui";
 const unlearning = patents.filter((p) =>
   p.domain.startsWith("Machine unlearning"),
 ).length;
+const published = patents.filter((p) => p.published).length;
 
 /**
  * The patent record. Every row carries what a reader checks first — the
@@ -29,16 +30,16 @@ export function Research() {
           <RiseLines
             onView
             lines={[
-              "Five applications.",
+              "Six applications.",
               <>
-                All <Em>published.</Em>
+                Five <Em>published.</Em>
               </>,
             ]}
           />
         </h2>
         <Reveal className="t-read max-w-[42ch] text-ink-2">
-          Co-inventor on five Indian patent applications filed by Vellore
-          Institute of Technology. Three of them cover machine unlearning:
+          Co-inventor on six Indian patent applications, five of them
+          published so far. Three of them cover machine unlearning:
           removing data from a trained model, and proving it is gone.
         </Reveal>
       </div>
@@ -51,9 +52,9 @@ export function Research() {
         <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-rule-2 bg-rule-2 shadow-[0_34px_70px_-34px_rgb(0_0_0/0.95)] md:mt-14 md:grid-cols-4">
           {[
             { value: String(patents.length), label: "Applications filed" },
-            { value: String(patents.length), label: "Published" },
+            { value: String(published), label: "Published" },
             { value: String(unlearning), label: "On machine unlearning" },
-            { value: "2026", label: "Filed and published" },
+            { value: "2026", label: "Year filed" },
           ].map((s) => (
             <div
               key={s.label}
@@ -161,13 +162,18 @@ function Row({
           </span>
 
           <span className="col-span-10 flex flex-col gap-1 md:col-span-3 md:items-end md:pt-1.5 md:text-right">
-            <span className="t-meta text-ink">IN {patent.application}</span>
+            {patent.application ? (
+              <span className="t-meta text-ink">IN {patent.application}</span>
+            ) : null}
             <span className="t-note">
               <span
-                className="mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-accent align-middle"
+                className={cn(
+                  "mr-2 inline-block h-1.5 w-1.5 -translate-y-px rounded-full align-middle",
+                  patent.published ? "bg-accent" : "border border-accent",
+                )}
                 aria-hidden="true"
               />
-              Published {patent.published}
+              {patent.published ? `Published ${patent.published}` : "Filed"}
             </span>
           </span>
 
@@ -226,17 +232,23 @@ function Row({
             </div>
 
             <dl className="col-span-12 grid grid-cols-2 gap-x-6 gap-y-5 md:col-span-4 md:grid-cols-1 md:border-l md:border-rule-2 md:pl-6">
-              <Meta label="Application">
-                Indian Patent Application {patent.application}
-              </Meta>
-              <Meta label="Filed">{patent.filed}</Meta>
-              <Meta label="Published">
-                {patent.published}
-                {patent.extra ? (
-                  <span className="block text-ink-3">{patent.extra}</span>
-                ) : null}
-              </Meta>
-              <Meta label="Inventors">
+              {patent.application ? (
+                <Meta label="Application">
+                  Indian Patent Application {patent.application}
+                </Meta>
+              ) : null}
+              {patent.filed ? <Meta label="Filed">{patent.filed}</Meta> : null}
+              {patent.published ? (
+                <Meta label="Published">
+                  {patent.published}
+                  {patent.extra ? (
+                    <span className="block text-ink-3">{patent.extra}</span>
+                  ) : null}
+                </Meta>
+              ) : (
+                <Meta label="Status">Filed</Meta>
+              )}
+              {patent.inventors ? <Meta label="Inventors">
                 {patent.inventors.map((name) => (
                   <span
                     key={name}
@@ -248,8 +260,10 @@ function Row({
                     {name}
                   </span>
                 ))}
-              </Meta>
-              <Meta label="Applicant">{patent.applicant}</Meta>
+              </Meta> : null}
+              {patent.applicant ? (
+                <Meta label="Applicant">{patent.applicant}</Meta>
+              ) : null}
             </dl>
           </div>
         </div>

@@ -4,14 +4,16 @@ export type Patent = {
   title: string;
   /** Two or three words for tight layouts. */
   short: string;
-  application: string;
-  filed: string;
-  published: string;
+  /** Number and dates are left out until they are confirmed on paper. */
+  application?: string;
+  filed?: string;
+  /** Unset while an application is filed but not yet listed as published. */
+  published?: string;
   /** Anything past publication, e.g. a request for examination. */
   extra?: string;
-  applicant: string;
+  applicant?: string;
   /** In the order they appear on the published application. */
-  inventors: string[];
+  inventors?: string[];
   domain: string;
   /** Artwork in /public/patents. An illustration, not a drawing from the filing. */
   image: { src: string; alt: string };
@@ -21,9 +23,10 @@ export type Patent = {
 };
 
 /**
- * Five Indian patent applications, all published. Numbers, dates and inventor
- * order are taken from the front page of each published application; the
- * summaries and results follow the résumé.
+ * Six Indian patent applications, five of them published. Numbers, dates and
+ * inventor order are taken from the front page of each published application;
+ * the summaries and results follow the résumé. The sixth is filed; add its
+ * number, dates and inventors here when its front page is to hand.
  */
 export const patents: Patent[] = [
   {
@@ -131,6 +134,20 @@ export const patents: Patent[] = [
     },
     summary:
       "A system that applies trained multimodal fusion only when the cardiac evidence is verified to come from the same subject, and otherwise falls back to reliability-weighted aggregation flagged as unvalidated. Coronary findings are authorised at subject, vessel or segment level only when capability and consistency conditions are met, then shown on a 3D digital twin.",
+    figures: [],
+  },
+  {
+    id: "patent-hydrolocate",
+    title:
+      "HYDROLOCATE: Hydraulic Digital Twin for Blockage Detection in Urban Drainage",
+    short: "Urban drainage twin",
+    domain: "Digital twins · Urban drainage",
+    image: {
+      src: "/patents/hydrolocate.jpg",
+      alt: "A network of glass pipes on black, with one short section lit green",
+    },
+    summary:
+      "A system that compares a city’s drains with a healthy simulation of them, finds a blocked pipe from water levels, and stays silent when the evidence could equally be a bad rain gauge or a drifting meter. When it does name a pipe, it plans the visit and checks the predicted water level before a crew goes in.",
     figures: [],
   },
 ];

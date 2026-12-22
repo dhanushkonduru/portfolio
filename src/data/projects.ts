@@ -143,7 +143,7 @@ export const projects: Project[] = [
     solution:
       "A healthy SWMM simulation runs beside the real network and every five minutes the two are compared. An evidence gate decides whether a blockage explains the difference better than a bad gauge or a drifting meter. If it does, the system names a shortlist of pipes, plans the visit and checks the predicted water level before anyone goes in.",
     contribution:
-      "Built the engine, the evidence gate, the crew planner and the live 3D console, on the open Bellinge case study from Odense, Denmark.",
+      "Led the method and the software: the engine, the evidence gate, the crew planner and the live 3D console, on the open Bellinge case study from Odense, Denmark. With Dr M Rajasekhara Babu and Tejas Konduru.",
     technical: [
       "Tested on a real event: eleven days of the city’s own instruments around a blockage the utility documented in July 2020. The detector is never told about it.",
       "Channel noise is measured as the spread between twin and observation at each real structure. It is an order of magnitude larger than the instrument accuracy, and using it changes the answer.",
@@ -171,6 +171,7 @@ export const projects: Project[] = [
         label: "Repository",
       },
     ],
+    associated: "patent-hydrolocate",
   },
 
   /* ─────────────────────────── FEATURED ─────────────────────────── */

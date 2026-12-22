@@ -51,7 +51,7 @@ The résumé download is `public/Dhanush-Konduru-Resume.pdf`.
 The patent pictures and the film are in `public/patents/`. They were made with
 Z-Image Turbo and are illustrations, not drawings from the filings.
 
-Only published applications go in `research.ts`. Anything not filed yet stays
+Only filed applications go in `research.ts`. Anything not filed yet stays
 off the site, because a public description can count against novelty.
 
 ## Running it

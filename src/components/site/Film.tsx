@@ -5,7 +5,7 @@ import { Pause, Play } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 /**
- * The five inventions as one silent loop. It loads when it is close, plays
+ * The six inventions as one silent loop. It loads when it is close, plays
  * only while it is on screen, and stays a still picture for anyone who has
  * asked for less motion.
  */
@@ -52,7 +52,7 @@ export function Film() {
           preload="none"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
-          aria-label="Five images, one for each patent application. Each breaks into particles and reassembles as the next."
+          aria-label="Six images, one for each patent application. Each breaks into particles and reassembles as the next."
         >
           <source src="/patents/film.mp4" type="video/mp4" />
         </video>
