@@ -104,7 +104,10 @@ export function Hero() {
             <span className="text-accent">↗ Point at the model.</span>
             <br />
             It forgets wherever you touch it. Proving that it really has is
-            what my research is about.
+            what my research is about.{" "}
+            <a href="#lab" className="link-rule text-ink">
+              Try it with your name
+            </a>
           </motion.p>
         </div>
       </motion.div>

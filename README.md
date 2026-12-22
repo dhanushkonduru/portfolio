@@ -27,6 +27,8 @@ patents, and the model again at the end.
 | `src/app/page.tsx`                | Section order                                              |
 | `src/components/site/Particles.tsx` | The point cloud: geometry, shader, scroll and pointer    |
 | `src/components/site/*.tsx`       | Nav, Hero, About, Work, Research, Experience, Contact      |
+| `src/components/site/Lab.tsx`     | Teach it your name, make it forget, attack it              |
+| `src/lib/memory.ts`               | The working memory behind the lab                          |
 | `src/components/ProjectVisual.tsx`| One SVG diagram per project, drawn in code                 |
 | `src/components/ProjectModal.tsx` | The case-study sheet                                       |
 | `src/data/*.ts`                   | All content                                                |
@@ -39,12 +41,18 @@ Nothing is written in the components. Edit the data and the page follows.
 | ----------------- | ------------------------------------------------------ |
 | `profile.ts`      | Name, headline, summary, links, the four hero numbers  |
 | `research.ts`     | Patent applications and manuscripts                    |
-| `projects.ts`     | Projects. The four cards are listed in `Work.tsx`      |
+| `projects.ts`     | Projects. The five cards are listed in `Work.tsx`      |
 | `experience.ts`   | Roles and education                                    |
-| `skills.ts`       | Skill groups and the marquee list                      |
+| `skills.ts`       | Skill groups, models and the marquee list              |
 | `achievements.ts` | Hackathons and certifications                          |
 
 The résumé download is `public/Dhanush-Konduru-Resume.pdf`.
+
+The patent pictures and the film are in `public/patents/`. They were made with
+Z-Image Turbo and are illustrations, not drawings from the filings.
+
+Only published applications go in `research.ts`. Anything not filed yet stays
+off the site, because a public description can count against novelty.
 
 ## Running it
 

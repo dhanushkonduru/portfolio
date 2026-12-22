@@ -4,6 +4,7 @@ import { Hero, Marquee } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
 import { Work } from "@/components/site/Work";
 import { Research } from "@/components/site/Research";
+import { Lab } from "@/components/site/Lab";
 import { Experience, Skills } from "@/components/site/Experience";
 import { Contact } from "@/components/site/Contact";
 import { Finish } from "@/components/site/Finish";
@@ -24,6 +25,7 @@ export default function Page() {
         <About />
         <Work />
         <Research />
+        <Lab />
         <Experience />
         <Skills />
         <Contact />

@@ -35,7 +35,7 @@ export function Contact() {
       className="relative flex min-h-[100svh] scroll-mt-24 flex-col justify-between pt-28 md:pt-40"
     >
       <div className="shell">
-        <SectionLabel index="06">Contact</SectionLabel>
+        <SectionLabel index="07">Contact</SectionLabel>
 
         <h2 className="t-hero mt-8">
           <RiseLines
